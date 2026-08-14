@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AStock 金融终端</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav><strong>AStock</strong><span>Web 金融客户端</span></nav>
+    <section>
+      <p class="eyebrow">Market Dashboard</p>
+      <h1>实时关注自选股、涨跌幅与市场动态</h1>
+      <p>Go 后端代理行情接口，前端使用响应式 HTML 与原生 JavaScript 构建，适配桌面与移动设备。</p>
+      <form id="search-form" class="search">
+        <input id="symbols" aria-label="股票代码" placeholder="输入代码，如 AAPL, MSFT, NVDA" />
+        <button type="submit">查询行情</button>
+      </form>
+    </section>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <h2>自选行情</h2>
+      <button id="refresh" type="button">刷新</button>
+    </section>
+    <section id="cards" class="cards" aria-live="polite"></section>
+    <section class="panel">
+      <h2>接入说明</h2>
+      <p>设置 <code>FT_MARKET_API_BASE</code> 与 <code>FT_MARKET_API_TOKEN</code> 后，服务会通过 <code>/api/quotes</code> 代理真实行情；未配置时自动展示演示数据，方便本地开发。</p>
+    </section>
+  </main>
+  <script src="/web/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+:root { color-scheme: dark; --bg:#07111f; --card:#102033; --accent:#35d0ba; --muted:#9fb1c5; --danger:#ff6b7a; --good:#64df8f; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(circle at top left,#173b62,var(--bg) 45%); color:#eef6ff; min-height:100vh; }
+.hero { padding: 24px clamp(18px, 5vw, 72px) 56px; }
+nav { display:flex; justify-content:space-between; color:var(--muted); margin-bottom:64px; }
+nav strong { color:#fff; font-size:1.25rem; }
+.hero section { max-width: 880px; }
+.eyebrow { color:var(--accent); letter-spacing:.18em; text-transform:uppercase; font-weight:700; }
+h1 { font-size: clamp(2.3rem, 7vw, 5.6rem); line-height:.95; margin: 0 0 22px; }
+p { color:var(--muted); line-height:1.7; }
+.search { display:flex; gap:12px; margin-top:32px; max-width:680px; }
+input, button { border:0; border-radius:16px; padding:16px 18px; font:inherit; }
+input { flex:1; color:#102033; background:#fff; }
+button { cursor:pointer; color:#03131d; background:linear-gradient(135deg,var(--accent),#88f279); font-weight:800; }
+main { padding: 0 clamp(18px, 5vw, 72px) 56px; }
+.toolbar { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.cards { display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap:18px; margin-top:16px; }
+.card, .panel { background:rgba(16,32,51,.86); border:1px solid rgba(255,255,255,.08); border-radius:24px; padding:22px; box-shadow:0 20px 60px rgba(0,0,0,.22); }
+.card header { display:flex; justify-content:space-between; gap:12px; }
+.symbol { font-size:1.35rem; font-weight:900; }
+.name, .time { color:var(--muted); font-size:.9rem; }
+.price { font-size:2.2rem; font-weight:900; margin:20px 0 8px; }
+.change { font-weight:800; }
+.up { color:var(--good); } .down { color:var(--danger); }
+.panel { margin-top:24px; }
+code { color:#fff; background:#07111f; border-radius:8px; padding:2px 6px; }
+.loading, .error { grid-column:1/-1; color:var(--muted); padding:28px; border:1px dashed rgba(255,255,255,.25); border-radius:20px; text-align:center; }
+@media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { nav, .toolbar, .search { flex-direction:column; align-items:stretch; } .cards { grid-template-columns:1fr; } .hero { padding-bottom:32px; } }
